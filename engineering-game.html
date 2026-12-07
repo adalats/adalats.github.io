@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Enter NEON SURVIVOR, an optional endless survival game from ADALAT.exe.">
+    <title>NEON SURVIVOR — ADALAT.exe</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23040605'/%3E%3Crect x='3' y='3' width='10' height='10' fill='none' stroke='%233DFF6E' stroke-width='2'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/engineering-game.css">
+  </head>
+  <body class="neon-survivor-page">
+    <a class="skip-link" href="#main">Skip to game</a>
+
+    <div class="survivor-app">
+      <header class="survivor-header">
+        <a class="survivor-brand" href="about.html" aria-label="ADALAT.exe — back to About">
+          ADALAT<span>.exe</span>
+        </a>
+        <p class="survivor-header-label">OPTIONAL ARCADE / ENDLESS SURVIVAL</p>
+        <div class="survivor-header-actions">
+          <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+            <span class="sound-indicator" aria-hidden="true"></span>
+            <span id="sound-label">SOUND OFF</span>
+          </button>
+          <a class="portfolio-return" href="about.html">← PORTFOLIO</a>
+        </div>
+      </header>
+
+      <main id="main" class="survivor-main" tabindex="-1">
+        <section class="launch-screen" id="start-screen" aria-labelledby="game-title">
+          <div class="launch-copy">
+            <p class="survivor-kicker">ADALAT.exe / SURVIVAL PROTOCOL 01</p>
+            <h1 id="game-title">NEON<br><span>SURVIVOR</span></h1>
+            <p class="launch-description">
+              The lab's power grid is unstable. Collect the energy before the hazards
+              close in, and see how long you can stay on your feet.
+            </p>
+
+            <div class="character-intro">
+              <div class="character-preview-frame">
+                <span class="preview-orbit" aria-hidden="true"></span>
+                <img src="assets/images/game/player-down.png" alt="Pixel-art Adalat, ready to enter the lab">
+              </div>
+              <div>
+                <p class="character-name">FIELD ENGINEER / ADALAT</p>
+                <p class="character-detail">One lab. Endless shifts. No second chances.</p>
+              </div>
+            </div>
+
+            <button class="survivor-button primary-button" id="play-button" type="button">
+              <span aria-hidden="true">▶</span> PLAY NEON SURVIVOR
+            </button>
+
+            <div class="control-summary" aria-label="Game controls">
+              <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> MOVE</p>
+              <p><kbd>SHIFT</kbd> RUN <span aria-hidden="true">·</span> <kbd>ESC</kbd> PAUSE</p>
+            </div>
+          </div>
+
+          <aside class="profile-panel" aria-label="Saved game progress">
+            <div class="profile-panel-heading">
+              <p class="survivor-kicker">PERSISTENT RECORD</p>
+              <span class="record-light" aria-hidden="true"></span>
+            </div>
+            <div class="best-record">
+              <span>BEST SCORE</span>
+              <strong id="menu-best">000000</strong>
+            </div>
+            <div class="profile-stats">
+              <div><span>GAMES PLAYED</span><strong id="menu-games">0</strong></div>
+              <div><span>ENERGY SECURED</span><strong id="menu-energy">0</strong></div>
+            </div>
+            <div class="rank-panel">
+              <div class="rank-heading">
+                <span>FIELD RANK</span>
+                <strong id="rank-name">ROOKIE</strong>
+              </div>
+              <div class="rank-track" role="progressbar" aria-label="Progress to next field rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="rank-progress"></span>
+              </div>
+              <p id="rank-progress-label">0 XP TOTAL</p>
+            </div>
+            <p class="storage-notice" id="storage-notice" role="status" aria-live="polite">
+              Progress saves on this device.
+            </p>
+          </aside>
+        </section>
+
+        <section class="play-screen" id="play-screen" aria-label="NEON SURVIVOR game" hidden>
+          <div class="play-screen-heading">
+            <div>
+              <p class="survivor-kicker">LIVE FIELD READOUT</p>
+              <h2>STAY <span>SHARP.</span></h2>
+            </div>
+            <button class="icon-button pause-button" id="pause-button" type="button" aria-label="Pause game">
+              <span aria-hidden="true">Ⅱ</span><span class="pause-button-label">PAUSE</span>
+            </button>
+          </div>
+
+          <div class="hud-grid" aria-label="Current run statistics">
+            <div class="hud-stat score-stat">
+              <span>SCORE</span><strong id="hud-score">0</strong>
+            </div>
+            <div class="hud-stat">
+              <span>BEST SCORE</span><strong id="hud-best">0</strong>
+            </div>
+            <div class="hud-stat">
+              <span>ENERGY</span><strong id="hud-energy">0</strong>
+            </div>
+            <div class="hud-stat combo-stat">
+              <span>COMBO</span><strong id="hud-combo">x1</strong>
+            </div>
+            <div class="hud-stat">
+              <span>SURVIVED</span><strong id="hud-time">00:00</strong>
+            </div>
+            <div class="hud-stat health-stat">
+              <span>HEALTH</span><strong id="hud-health" aria-label="5 of 5 health">♥♥♥♥♥</strong>
+            </div>
+          </div>
+
+          <div class="game-stage" id="game-stage">
+            <canvas id="arena" tabindex="0" role="img"
+              aria-label="Isometric electronics lab arena. Move with WASD or the arrow keys to collect green energy and avoid red hazards.">
+              NEON SURVIVOR is an interactive canvas game. Use the on-screen controls or keyboard to play.
+            </canvas>
+            <div class="arena-toast" id="arena-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+            <section class="screen-overlay" id="pause-overlay" aria-labelledby="pause-title" role="dialog" aria-modal="true" hidden>
+              <div class="overlay-panel">
+                <p class="survivor-kicker">FIELD PAUSED</p>
+                <h2 id="pause-title">CATCH YOUR <span>BREATH.</span></h2>
+                <p>The energy field is holding. Resume when you're ready.</p>
+                <button class="survivor-button primary-button" id="resume-button" type="button">RESUME RUN</button>
+                <button class="survivor-button secondary-button" id="restart-button" type="button">RESTART RUN</button>
+                <a class="overlay-exit" href="about.html">EXIT TO PORTFOLIO</a>
+              </div>
+            </section>
+
+            <section class="screen-overlay" id="game-over-overlay" aria-labelledby="game-over-title" role="dialog" aria-modal="true" hidden>
+              <div class="overlay-panel">
+                <p class="survivor-kicker">SIGNAL LOST / RUN COMPLETE</p>
+                <h2 id="game-over-title">GAME <span>OVER.</span></h2>
+                <div class="final-record">
+                  <div><span>FINAL SCORE</span><strong id="final-score">0</strong></div>
+                  <div><span>BEST SCORE</span><strong id="final-best">0</strong></div>
+                  <div><span>SURVIVAL TIME</span><strong id="final-time">00:00</strong></div>
+                  <div><span>ENERGY COLLECTED</span><strong id="final-energy">0</strong></div>
+                </div>
+                <button class="survivor-button primary-button" id="play-again-button" type="button">PLAY AGAIN</button>
+                <a class="overlay-exit" href="about.html">EXIT TO PORTFOLIO</a>
+              </div>
+            </section>
+          </div>
+
+          <div class="touch-control-row">
+            <div class="virtual-controls" role="group" aria-label="Touch movement controls">
+              <span class="controls-label">MOVE</span>
+              <div class="direction-pad">
+                <button type="button" data-direction="up" aria-label="Move up">↑</button>
+                <button type="button" data-direction="left" aria-label="Move left">←</button>
+                <button type="button" data-direction="down" aria-label="Move down">↓</button>
+                <button type="button" data-direction="right" aria-label="Move right">→</button>
+              </div>
+              <button class="run-control" id="run-control" type="button" aria-label="Hold to run" aria-pressed="false">RUN</button>
+            </div>
+            <p class="play-hint"><kbd>SHIFT</kbd> to run <span aria-hidden="true">·</span> <kbd>ESC</kbd> to pause</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="survivor-footer">
+        <span>ADALAT.exe / NEON SURVIVOR</span>
+        <span>OPTIONAL FEATURE / PROGRESS SAVED LOCALLY</span>
+      </footer>
+    </div>
+
+    <script src="js/engineering-game.js" defer></script>
+  </body>
+</html>
