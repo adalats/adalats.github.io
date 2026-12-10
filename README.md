@@ -8,6 +8,7 @@ A personal portfolio for Adalat Soltanov, built with semantic HTML, modular CSS,
 - `about.html` — Education, achievements, learning interests, strengths, languages, and an interactive sector map.
 - `projects.html` — Electronics, education, and robotics projects with responsive photo galleries and optional video embeds.
 - `contact.html` — GitHub and LinkedIn links.
+- `resume.html` — A walkable, camera-following pixel-art campus with keyboard/touch controls, verified resume content, a fast-travel map, progress tracking, and a printable CV.
 - `engineering-game.html` — Optional NEON SURVIVOR endless survival arcade game.
 
 ## Preview locally

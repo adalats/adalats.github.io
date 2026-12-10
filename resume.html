@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interactive Resume — Adalat Soltanov | ADALAT.exe</title>
+    <meta name="description" content="Explore Adalat Soltanov's education, achievements, skills, projects, and career direction in an interactive resume world.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23040605'/%3E%3Crect x='3' y='3' width='10' height='10' fill='none' stroke='%233DFF6E' stroke-width='2'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/cursor.css">
+    <link rel="stylesheet" href="css/neural-network.css">
+    <link rel="stylesheet" href="css/particle-text.css">
+    <link rel="stylesheet" href="css/day-night.css">
+    <link rel="stylesheet" href="css/click-explosion.css">
+    <link rel="stylesheet" href="css/page-transition.css">
+    <link rel="stylesheet" href="css/resume.css">
+  </head>
+  <body class="resume-world-page">
+    <a class="skip-link" href="#main">Skip to interactive resume</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="site-logo" href="index.html">ADALAT<span class="site-logo-ext">.exe</span></a>
+        <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-controls="site-nav" aria-expanded="false">
+        <label class="nav-button" for="nav-toggle">
+          <span class="label-open">Menu</span>
+          <span class="label-close">Close</span>
+        </label>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ol>
+            <li><a href="index.html"><span class="num">01</span> Home</a></li>
+            <li><a href="about.html"><span class="num">02</span> About</a></li>
+            <li><a href="projects.html"><span class="num">03</span> Projects</a></li>
+            <li><a href="resume.html" aria-current="page"><span class="num">04</span> Resume</a></li>
+            <li><a href="contact.html"><span class="num">05</span> Contact</a></li>
+          </ol>
+        </nav>
+      </header>
+
+      <main class="resume-page" id="main" tabindex="-1">
+        <section class="resume-intro" aria-labelledby="resume-title">
+          <div>
+            <p class="resume-kicker">INTERACTIVE RESUME / FIELD FILE 04</p>
+            <h1 id="resume-title">EXPLORE THE <span>RESUME WORLD.</span></h1>
+            <p>Walk through five connected sectors to explore Adalat's education, achievements, skills, projects, and career direction.</p>
+          </div>
+          <div class="resume-intro-actions">
+            <button class="resume-button resume-button-secondary" id="welcomeButton" type="button">HOW TO PLAY</button>
+            <button class="resume-button" id="printResumeButton" type="button">PRINT RESUME</button>
+          </div>
+        </section>
+
+        <section class="resume-hud" aria-label="Resume exploration statistics" aria-live="polite">
+          <div class="resume-stat">
+            <span>TOTAL LOCATIONS</span>
+            <strong id="statTotalLocations">--</strong>
+          </div>
+          <div class="resume-stat">
+            <span>DISCOVERED</span>
+            <strong id="statDiscovered">--</strong>
+          </div>
+          <div class="resume-stat">
+            <span>COMPLETION</span>
+            <strong id="statCompletion">--</strong>
+          </div>
+          <div class="resume-stat">
+            <span>PROJECTS VIEWED</span>
+            <strong id="statProjects">--</strong>
+          </div>
+          <div class="resume-stat">
+            <span>ACHIEVEMENTS VIEWED</span>
+            <strong id="statAchievements">--</strong>
+          </div>
+          <div class="resume-stat">
+            <span>CRYSTAL SCORE</span>
+            <strong id="statScore">0000</strong>
+          </div>
+        </section>
+
+        <div class="resume-layout">
+          <section class="resume-world-panel" aria-labelledby="world-heading">
+            <div class="resume-panel-heading">
+              <div>
+                <p class="resume-kicker">DIGITAL CAMPUS / SECTOR MAP</p>
+                <h2 id="world-heading">THE FIELD</h2>
+              </div>
+              <button class="resume-button resume-button-secondary" id="openMapButton" type="button">OPEN FULL MAP</button>
+            </div>
+
+            <div class="resume-world" id="worldStage" tabindex="0" aria-label="Interactive top-down resume map">
+              <div class="campus-world" id="campusWorld">
+                <div class="campus-ground"></div>
+                <div class="campus-paths" id="campusPaths"></div>
+                <div class="campus-landscape" id="campusLandscape"></div>
+                <div class="campus-plaza">
+                  <span class="plaza-ring plaza-ring-outer"></span>
+                  <span class="plaza-ring plaza-ring-inner"></span>
+                  <span class="plaza-label">CENTRAL PLAZA</span>
+                  <span class="plaza-beacon"></span>
+                  <span class="plaza-fountain" aria-hidden="true"></span>
+                </div>
+                <div class="world-locations" id="worldLocations"></div>
+                <span class="campus-player-shadow" id="playerShadow" aria-hidden="true"></span>
+                <img class="resume-player" id="resumePlayer" src="assets/images/game/player-idle.png" alt="" draggable="false">
+                <button class="campus-guide-kiosk" id="campusGuideButton" type="button" aria-label="Open campus map from the central guide kiosk">
+                  <span aria-hidden="true">i</span>
+                  <span>GUIDE</span>
+                </button>
+                <div class="campus-world-label campus-world-label-north">ADA TECHNOLOGY CAMPUS / NORTH QUAD</div>
+                <div class="campus-world-label campus-world-label-south">FIELD FILE 04 / CAMPUS NETWORK ONLINE</div>
+              </div>
+              <div class="world-screen-status" aria-hidden="true">
+                <span>LIVE CAMPUS FEED</span>
+                <span id="worldCoordinates">X 1400 / Y 950</span>
+              </div>
+              <div class="world-prompt" id="worldPrompt" aria-live="polite">
+                <span class="prompt-marker" aria-hidden="true"></span>
+                <span id="worldPromptText">Select a location on the map or walk up to a sector.</span>
+              </div>
+            </div>
+
+            <div class="world-action-row">
+              <p class="world-current" id="currentLocation" aria-live="polite">CURRENT SECTOR / CENTRAL HUB</p>
+              <button class="resume-button" id="interactButton" type="button" disabled>INTERACT <kbd>E</kbd></button>
+            </div>
+
+            <div class="resume-mobile-controls" aria-label="Touch movement controls">
+              <span class="resume-kicker">MOVE</span>
+              <div class="resume-direction-pad">
+                <button type="button" data-move="up" aria-label="Move up">↑</button>
+                <button type="button" data-move="up-left" aria-label="Move up and left">↖</button>
+                <button type="button" data-move="up-right" aria-label="Move up and right">↗</button>
+                <button type="button" data-move="left" aria-label="Move left">←</button>
+                <button type="button" data-move="down-left" aria-label="Move down and left">↙</button>
+                <button type="button" data-move="down" aria-label="Move down">↓</button>
+                <button type="button" data-move="down-right" aria-label="Move down and right">↘</button>
+                <button type="button" data-move="right" aria-label="Move right">→</button>
+              </div>
+            </div>
+
+            <p class="resume-controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows to move · combine keys for diagonals <span aria-hidden="true">·</span> <kbd>E</kbd> interact <span aria-hidden="true">·</span> <kbd>ESC</kbd> close</p>
+          </section>
+
+          <aside class="resume-sidebar" aria-label="Resume progress and navigation">
+            <section class="resume-id-card" aria-labelledby="identity-title">
+              <p class="resume-kicker">DIGITAL IDENTITY / 001</p>
+              <h2 id="identity-title">ADALAT<br><span>SOLTANOV</span></h2>
+              <p>ADA University · BSEEE 2030</p>
+              <p class="resume-id-tagline">Building ideas from scratch. Exploring technology. Solving problems.</p>
+            </section>
+
+            <section class="resume-mini-map-panel" aria-labelledby="mini-map-title">
+              <div class="resume-subheading">
+                <h2 id="mini-map-title">MINI MAP</h2>
+                <span aria-hidden="true">05 SECTORS</span>
+              </div>
+              <div class="resume-mini-map" id="miniMap" aria-label="Mini map. Select a marker to navigate directly.">
+                <span class="map-player-dot" id="miniMapPlayer" aria-label="Current player position"></span>
+              </div>
+              <p class="resume-muted">Select a marker to route directly to a sector.</p>
+            </section>
+
+            <section class="resume-activity-panel" aria-labelledby="activity-title">
+              <div class="resume-subheading">
+                <h2 id="activity-title">ACTIVITY LOG</h2>
+                <span aria-hidden="true">LOCAL</span>
+              </div>
+              <ol class="resume-activity-list" id="activityList" aria-live="polite">
+                <li class="resume-muted">No activity yet. Open a sector to begin.</li>
+              </ol>
+            </section>
+
+            <p class="resume-storage-status" id="storageStatus" role="status" aria-live="polite">Progress saves on this device.</p>
+            <button class="resume-reset-button" id="resetProgressButton" type="button">RESET PROGRESS</button>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <p>Adalat Soltanov · ADALAT.exe</p>
+        <ul class="footer-links">
+          <li><a class="icon-link" href="https://github.com/adalats" target="_blank" rel="noopener noreferrer"><span class="icon icon-github" aria-hidden="true"></span><span>GitHub</span></a></li>
+          <li><a class="icon-link" href="https://www.linkedin.com/in/adalat-soltanov-77623242a/" target="_blank" rel="noopener noreferrer"><span class="icon icon-linkedin" aria-hidden="true"></span><span>LinkedIn</span></a></li>
+        </ul>
+      </footer>
+    </div>
+
+    <dialog class="resume-dialog resume-welcome-dialog" id="welcomeDialog" aria-labelledby="welcomeTitle">
+      <div class="resume-dialog-header">
+        <p class="resume-kicker">WELCOME / FIELD GUIDE</p>
+        <button class="resume-dialog-close" type="button" data-close-dialog aria-label="Close welcome guide">×</button>
+      </div>
+      <h2 id="welcomeTitle">WELCOME TO <span>ADALAT.exe CAMPUS.</span></h2>
+      <p>Explore my education, achievements, projects, and professional journey. Every campus area is open from the start.</p>
+      <p class="welcome-control-summary">WASD / arrows move · E interact · collect crystals for points · map markers fast-travel · ESC closes panels.</p>
+      <ul class="welcome-instructions" id="welcomeInstructions" hidden>
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys move in eight directions; combine keys for diagonals.</li>
+        <li>Approach a named sector and press <kbd>E</kbd>, or use the on-screen interact button.</li>
+        <li>Open the map or mini map to route directly to any sector.</li>
+        <li>Walk close to glowing crystals to collect them; each crystal scores once and saves on this device.</li>
+        <li>Walking past a sector does not count as discovering it; open its panel to record progress.</li>
+      </ul>
+      <div class="resume-dialog-actions">
+        <button class="resume-button resume-button-secondary" id="welcomeHelpButton" type="button" aria-controls="welcomeInstructions" aria-expanded="false">HOW TO PLAY</button>
+        <button class="resume-button" id="welcomeStartButton" type="button">ENTER CAMPUS</button>
+      </div>
+    </dialog>
+
+    <dialog class="resume-dialog resume-location-dialog" id="locationDialog" aria-labelledby="locationTitle">
+      <div class="resume-dialog-header">
+        <p class="resume-kicker" id="locationKicker">LOCATION / 01</p>
+        <button class="resume-dialog-close" type="button" data-close-dialog aria-label="Close location details">×</button>
+      </div>
+      <h2 id="locationTitle"></h2>
+      <div class="resume-location-content" id="locationContent"></div>
+    </dialog>
+
+    <dialog class="resume-dialog resume-map-dialog" id="mapDialog" aria-labelledby="mapTitle">
+      <div class="resume-dialog-header">
+        <p class="resume-kicker">NAVIGATION / A-05</p>
+        <button class="resume-dialog-close" type="button" data-close-dialog aria-label="Close full map">×</button>
+      </div>
+      <h2 id="mapTitle">CHOOSE A <span>SECTOR.</span></h2>
+      <p>Choose a building to route to its entrance. Fast travel does not mark a sector discovered.</p>
+      <div class="resume-campus-map" id="campusMap" aria-label="Campus map with paths, buildings, and player position">
+        <span class="campus-map-road campus-map-road-horizontal" aria-hidden="true"></span>
+        <span class="campus-map-road campus-map-road-vertical" aria-hidden="true"></span>
+        <span class="campus-map-road campus-map-road-upper" aria-hidden="true"></span>
+        <span class="campus-map-road campus-map-road-lower" aria-hidden="true"></span>
+        <div class="resume-map-locations" id="fullMapLocations">
+          <span class="map-player-dot" id="fullMapPlayer" aria-label="Current player position"></span>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="resume-dialog resume-confirm-dialog" id="resetDialog" aria-labelledby="resetTitle">
+      <div class="resume-dialog-header">
+        <p class="resume-kicker">LOCAL SAVE / CONFIRM</p>
+        <button class="resume-dialog-close" type="button" data-close-dialog aria-label="Cancel reset">×</button>
+      </div>
+      <h2 id="resetTitle">RESET YOUR <span>PROGRESS?</span></h2>
+      <p>This clears discovered sectors, viewed project and achievement counts, collected crystals, and score on this device.</p>
+      <div class="resume-dialog-actions">
+        <button class="resume-button resume-button-secondary" type="button" data-close-dialog>KEEP PROGRESS</button>
+        <button class="resume-button resume-button-danger" id="confirmResetButton" type="button">RESET</button>
+      </div>
+    </dialog>
+
+    <dialog class="resume-dialog resume-cv-dialog" id="resumeDialog" aria-labelledby="cvTitle">
+      <div class="resume-dialog-header resume-cv-actions">
+        <p class="resume-kicker">ADALAT.exe / VERIFIED PROFILE</p>
+        <div>
+          <button class="resume-button" id="cvPrintButton" type="button">PRINT</button>
+          <button class="resume-dialog-close" type="button" data-close-dialog aria-label="Close full resume">×</button>
+        </div>
+      </div>
+      <article class="resume-cv-document">
+        <header class="resume-cv-heading">
+          <p class="resume-kicker">INTERACTIVE RESUME / 2026</p>
+          <h2 id="cvTitle">ADALAT <span>SOLTANOV</span></h2>
+          <p>Electrical and Electronics Engineering student · ADA University</p>
+          <p>Building ideas from scratch. Exploring technology. Solving problems.</p>
+        </header>
+        <section>
+          <h3>PROFILE</h3>
+          <p>An engineering student interested in technology, artificial intelligence, electronics, and robotics. Curious about how things work and motivated to apply learning through practical projects and collaboration.</p>
+        </section>
+        <section>
+          <h3>EDUCATION</h3>
+          <ul>
+            <li><strong>ADA University</strong> — Bachelor of Science in Electrical and Electronics Engineering (BSEEE 2030); 2025–present.</li>
+            <li><strong>DIV Academy</strong> — AI Engineering Program; ongoing.</li>
+            <li><strong>Shirvan Chemistry-Biology Lyceum</strong> — Graduated with a Gold Medal and Gold Certificate.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>ACHIEVEMENTS</h3>
+          <ul>
+            <li>RSO Physics Olympiad — Bronze Medal.</li>
+            <li>Shirvan Chemistry-Biology Lyceum — Gold Medal and Gold Certificate.</li>
+            <li>SEC Score — 667.1/700.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>SKILLS &amp; CURRENT LEARNING</h3>
+          <p>Programming and web fundamentals: Python (currently learning), JavaScript, C++, SQL, HTML, and CSS. Additional tools and areas: Git, GitHub, VS Code, Jupyter Notebook, data analysis, Arduino, LEGO Mindstorms EV3, circuit design, logic gates, and NPN transistors. AI Engineering and machine-learning fundamentals are areas of ongoing study.</p>
+        </section>
+        <section>
+          <h3>SELECTED PROJECTS</h3>
+          <ul>
+            <li><strong>Logic Gates</strong> — Built NOT, AND, and OR gates using NPN transistors, resistors, LEDs, and a breadboard; Team 12.</li>
+            <li><strong>Hour of AI</strong> — Educational initiative at School No. 319 in Qaradağ for 30+ fifth-grade students; Team 12.</li>
+            <li><strong>LEGO EV3 Robotics</strong> — Collaborative robot design, construction, and programming project; Team 12.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>LANGUAGES</h3>
+          <p>Azerbaijani — Native · English — B2 · Russian — A2 · Turkish — Bilingual</p>
+        </section>
+        <section>
+          <h3>CAREER DIRECTION</h3>
+          <p>Interested in exploring artificial intelligence, robotics, electronics, and software development. Looking forward to continuing to learn, collaborate, and apply engineering knowledge to practical projects.</p>
+        </section>
+        <footer class="resume-cv-footer">
+          <a href="https://github.com/adalats" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/adalat-soltanov-77623242a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="contact.html">Contact</a>
+        </footer>
+      </article>
+    </dialog>
+
+    <div class="resume-toast" id="completionToast" role="status" aria-live="polite" hidden>
+      <strong>RESUME WORLD COMPLETED</strong>
+      <span>All five sectors discovered.</span>
+    </div>
+
+    <script src="js/nav.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/neural-network.js"></script>
+    <script src="js/particle-text.js"></script>
+    <script src="js/day-night.js"></script>
+    <script src="js/click-explosion.js"></script>
+    <script src="js/page-transition.js"></script>
+    <script src="js/resume.js"></script>
+  </body>
+</html>

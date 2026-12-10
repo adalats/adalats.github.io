@@ -1,0 +1,27 @@
+.day-night-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: background 900ms ease, opacity 900ms ease;
+}
+
+html[data-day-night="day"] .day-night-atmosphere {
+  opacity: 0.34;
+  background:
+    radial-gradient(ellipse at 76% 34%, rgb(104 166 119 / 8%), transparent 58%),
+    linear-gradient(130deg, rgb(164 205 171 / 2%), transparent 52%);
+}
+
+html[data-day-night="night"] .day-night-atmosphere {
+  opacity: 0.46;
+  background:
+    radial-gradient(ellipse at 77% 42%, rgb(61 255 110 / 8%), transparent 60%),
+    linear-gradient(180deg, rgb(0 0 0 / 8%), transparent 45%, rgb(0 0 0 / 10%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-night-atmosphere {
+    transition: none;
+  }
+}

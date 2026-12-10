@@ -1,0 +1,74 @@
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-cursor-effect.cursor-visible:not(.cursor-native),
+  html.has-cursor-effect.cursor-visible:not(.cursor-native) body,
+  html.has-cursor-effect.cursor-visible:not(.cursor-native) a,
+  html.has-cursor-effect.cursor-visible:not(.cursor-native) button,
+  html.has-cursor-effect.cursor-visible:not(.cursor-native) [role="button"],
+  html.has-cursor-effect.cursor-visible:not(.cursor-native) input[type="button"],
+  html.has-cursor-effect.cursor-visible:not(.cursor-native) input[type="submit"],
+  html.has-cursor-effect.cursor-visible:not(.cursor-native) input[type="reset"] {
+    cursor: none;
+  }
+
+  html.has-cursor-effect input:not([type="button"]):not([type="submit"]):not([type="reset"]),
+  html.has-cursor-effect textarea,
+  html.has-cursor-effect [contenteditable="true"] {
+    cursor: text;
+  }
+
+  .cursor-particles,
+  .cursor-aura,
+  .cursor-core {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .cursor-particles {
+    z-index: 9997;
+    width: 100%;
+    height: 100%;
+    transition: opacity 130ms ease;
+  }
+
+  html.has-cursor-effect.cursor-visible .cursor-particles {
+    opacity: 1;
+  }
+
+  .cursor-aura,
+  .cursor-core {
+    z-index: 9998;
+    border-radius: 50%;
+    transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0) translate(-50%, -50%);
+    transition: opacity 160ms ease;
+  }
+
+  .cursor-aura {
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgb(61 255 110 / 42%);
+    background: rgb(61 255 110 / 5%);
+    box-shadow: 0 0 14px rgb(61 255 110 / 22%), inset 0 0 8px rgb(61 255 110 / 8%);
+    transition: opacity 160ms ease, width 180ms ease, height 180ms ease, border-color 180ms ease;
+  }
+
+  .cursor-core {
+    width: 5px;
+    height: 5px;
+    background: #3dff6e;
+    box-shadow: 0 0 9px rgb(61 255 110 / 85%);
+  }
+
+  html.has-cursor-effect.cursor-visible .cursor-aura,
+  html.has-cursor-effect.cursor-visible .cursor-core {
+    opacity: 1;
+  }
+
+  html.has-cursor-effect.cursor-hover .cursor-aura {
+    width: 36px;
+    height: 36px;
+    border-color: rgb(61 255 110 / 70%);
+  }
+}
