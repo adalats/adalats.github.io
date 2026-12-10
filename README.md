@@ -27,15 +27,7 @@ Open `engineering-game.html` from the About page or visit `http://localhost:5500
 
 ## Photographs
 
-Replace a placeholder with your own original photograph when ready. Keep the profile image uncropped and preserve its original aspect ratio. Suggested filenames are shown in the About and Projects placeholders:
-
-- Profile: `assets/images/profile/adalat.jpg`
-- Project photos: use the filenames shown in each project gallery under `assets/images/projects/`.
-- Education and achievement photos: use the filenames shown beside each placeholder.
-
-Do not add stock photographs.
-
-Project video placeholders can be replaced with the iframe template in `projects.html`. Replace `VIDEO_ID` with a YouTube video ID; the template uses privacy-enhanced `youtube-nocookie.com` embeds with `controls=1` and `autoplay=0`.
+Original photographs and project images are included in the repository under `assets/images/`. The website uses these images across the Home, About, and Projects pages.
 
 ## GitHub Pages
 
