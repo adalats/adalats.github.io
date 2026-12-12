@@ -100,13 +100,7 @@
   border: 1px solid var(--line);
   background: rgba(11, 24, 17, 0.8);
   box-shadow: var(--shadow-glow);
-}
-
-.plate-frame img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  clip-path: none;
 }
 
 @keyframes caret-blink {
@@ -328,18 +322,12 @@
 
 .achievement-photo {
   display: grid;
-  min-height: 4rem;
+  min-height: 7rem;
   place-items: center;
   margin-top: 1rem;
   padding: 0.7rem;
-  border: 1px dashed var(--line);
+  border: 1px solid var(--line);
   background: rgba(4, 6, 5, 0.45);
-  color: var(--muted);
-  font-family: var(--font-pixel);
-  font-size: 0.52rem;
-  line-height: 1.8;
-  text-align: center;
-  overflow-wrap: anywhere;
 }
 
 .about-section-image {
@@ -377,10 +365,6 @@
 
 .achievement-card > p:not(.kicker) {
   margin: 0;
-}
-
-.achievement-photo {
-  min-height: 7rem;
 }
 
 .skills-grid,

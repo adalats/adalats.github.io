@@ -83,6 +83,18 @@
               </div>
               <p id="rank-progress-label">0 XP TOTAL</p>
             </div>
+            <article class="scholarship-milestone is-locked" id="scholarship-milestone" aria-live="polite">
+              <div class="scholarship-milestone-heading">
+                <span class="milestone-lock" id="milestone-lock" aria-hidden="true">▣</span>
+                <span class="survivor-kicker">SPECIAL MILESTONE</span>
+              </div>
+              <h2>Holberton – 100% Scholarship</h2>
+              <p id="milestone-description">In-game goal: earn 20,000 lifetime XP to unlock this scholarship-inspired milestone.</p>
+              <div class="milestone-track" role="progressbar" aria-label="Progress toward the Holberton scholarship game milestone" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="0">
+                <span id="milestone-progress"></span>
+              </div>
+              <p class="milestone-progress-label" id="milestone-progress-label">0 / 20,000 XP</p>
+            </article>
             <p class="storage-notice" id="storage-notice" role="status" aria-live="polite">
               Progress saves on this device.
             </p>
@@ -149,6 +161,7 @@
                   <div><span>SURVIVAL TIME</span><strong id="final-time">00:00</strong></div>
                   <div><span>ENERGY COLLECTED</span><strong id="final-energy">0</strong></div>
                 </div>
+                <p class="milestone-unlocked" id="milestone-unlocked" hidden>✦ IN-GAME MILESTONE UNLOCKED: HOLBERTON – 100% SCHOLARSHIP ✦</p>
                 <button class="survivor-button primary-button" id="play-again-button" type="button">PLAY AGAIN</button>
                 <a class="overlay-exit" href="about.html">EXIT TO PORTFOLIO</a>
               </div>

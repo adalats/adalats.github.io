@@ -16,7 +16,6 @@
 .resume-panel-heading,
 .resume-dialog-header,
 .resume-dialog-actions,
-.resume-cv-actions,
 .resume-world-panel,
 .resume-sidebar,
 .resume-stat,
@@ -47,7 +46,7 @@
 .resume-storage-status,
 .resume-reset-button,
 .resume-toast strong,
-.resume-cv-document h3 {
+.resume-content-section h3 {
   font-family: var(--font-pixel);
 }
 
@@ -67,8 +66,7 @@
 
 .resume-intro h1 span,
 .resume-id-card h2 span,
-.resume-dialog h2 span,
-.resume-cv-heading h2 span {
+.resume-dialog h2 span {
   color: var(--neon);
 }
 
@@ -80,8 +78,7 @@
 }
 
 .resume-intro-actions,
-.resume-dialog-actions,
-.resume-cv-actions > div {
+.resume-dialog-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1762,96 +1759,6 @@
   margin-top: 0.7rem;
 }
 
-.resume-cv-dialog {
-  width: min(94vw, 54rem);
-  padding: clamp(0.75rem, 2vw, 1.2rem);
-}
-
-.resume-cv-actions {
-  margin-bottom: 0.6rem;
-}
-
-.resume-cv-actions > div {
-  justify-content: flex-end;
-}
-
-.resume-cv-document {
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: clamp(1.1rem, 3vw, 2.2rem);
-  background: #f5f8f5;
-  color: #17231a;
-  font-family: var(--font-body);
-  line-height: 1.6;
-}
-
-.resume-cv-heading {
-  padding-bottom: 1rem;
-  border-bottom: 2px solid #3dff6e;
-}
-
-.resume-cv-heading .resume-kicker {
-  color: #187a35;
-}
-
-.resume-cv-heading h2 {
-  margin: 0.2rem 0;
-  color: #17231a;
-  font-family: var(--font-pixel);
-  font-size: clamp(1.1rem, 4vw, 1.8rem);
-}
-
-.resume-cv-heading p {
-  margin: 0.2rem 0;
-  color: #485b4d;
-  font-size: 0.85rem;
-}
-
-.resume-cv-document section {
-  margin-top: 1rem;
-}
-
-.resume-cv-document h3 {
-  margin: 0 0 0.35rem;
-  color: #187a35;
-  font-size: 0.48rem;
-}
-
-.resume-cv-document p,
-.resume-cv-document li {
-  font-size: 0.78rem;
-}
-
-.resume-cv-document ul {
-  display: grid;
-  gap: 0.25rem;
-  margin: 0;
-  padding-left: 1.15rem;
-}
-
-.resume-cv-document li::marker {
-  color: #187a35;
-}
-
-.resume-cv-document strong {
-  color: #17231a;
-}
-
-.resume-cv-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 1.2rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid #c8d6ca;
-}
-
-.resume-cv-footer a {
-  color: #17662e;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
 @media (max-width: 1100px) {
   .resume-layout {
     grid-template-columns: minmax(0, 1fr) minmax(14rem, 16rem);
@@ -1984,67 +1891,5 @@
 
   .campus-lamp::after {
     animation: none;
-  }
-}
-
-@media print {
-  @page {
-    margin: 0.65in;
-  }
-
-  body.resume-world-page > :not(#resumeDialog) {
-    display: none !important;
-  }
-
-  body.resume-world-page {
-    min-height: 0;
-    background: #fff !important;
-    color: #17231a !important;
-  }
-
-  .resume-world-page::before,
-  .resume-world-page::after {
-    display: none !important;
-  }
-
-  #resumeDialog {
-    position: static !important;
-    inset: auto !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    border: 0 !important;
-    background: #fff !important;
-    color: #17231a !important;
-    box-shadow: none !important;
-  }
-
-  #resumeDialog::backdrop,
-  .resume-cv-actions {
-    display: none !important;
-  }
-
-  .resume-cv-document {
-    max-width: none;
-    padding: 0;
-    background: #fff;
-    color: #17231a;
-  }
-
-  .resume-cv-document section,
-  .resume-cv-heading,
-  .resume-cv-footer {
-    break-inside: avoid;
-  }
-
-  .resume-cv-heading h2,
-  .resume-cv-document h3,
-  .resume-cv-document strong {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
   }
 }

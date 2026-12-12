@@ -10,7 +10,7 @@
         ["Project focus", "Build NOT, AND, and OR logic gates using discrete electronic components."],
         ["Approach", "Hands-on circuit construction and experimentation to explore practical digital logic."],
         ["Technologies", "NPN transistors, resistors, LEDs, and breadboard circuits."],
-        ["Contribution", "Collaborative Team 12 project; individual responsibilities are not specified in the portfolio."],
+        ["Contribution", "Collaborative Team 12 project."],
         ["Outcome", "Explored the practical implementation of digital logic through circuit construction."]
       ]
     },
@@ -19,11 +19,11 @@
       title: "Hour of AI: Inspiring Young Minds",
       category: "EDUCATION / TEAM 12",
       summary:
-        "An educational activity at School No. 319 in Qaradağ involving more than 30 fifth-grade students. I participated as a member of Team 12, contributing to presentations, student guidance, and introducing students to technology and ADA University.",
+        "An educational activity at School No. 319 in Qaradağ involving more than 30 fifth-grade students, introducing young learners to coding, artificial intelligence, and technology. I participated as a member of Team 12, contributing to presentations, student guidance, and introducing students to technology and ADA University.",
       details: [
-        ["Project focus", "Introduce technology and ADA University to fifth-grade students."],
+        ["Project focus", "Introduce coding, artificial intelligence, technology, and ADA University to fifth-grade students."],
         ["Approach", "Presentations and student guidance at School No. 319 in Qaradağ."],
-        ["Technologies", "No specific technologies are listed in the portfolio."],
+        ["Focus areas", "Introductory coding concepts, AI literacy, and technology awareness."],
         ["Contribution", "Team 12 participant; contributed to presentations and student guidance."],
         ["Outcome", "The activity involved more than 30 fifth-grade students."]
       ]
@@ -39,7 +39,7 @@
         ["Approach", "Mechanical construction, programming, testing, and troubleshooting."],
         ["Technologies", "LEGO Mindstorms EV3."],
         ["Contribution", "Mechanical construction, programming, testing, troubleshooting, and teamwork."],
-        ["Outcome", "Performance results are not listed in the portfolio."]
+        ["Outcome", "Completed collaborative robot assembly, programming, and testing with Team 12."]
       ]
     }
   ];
@@ -389,7 +389,7 @@
         return "Hour of AI was an educational activity at School No. 319 in Qaradağ involving more than 30 fifth-grade students. As a Team 12 member, Adalat contributed to presentations, student guidance, and introducing technology and ADA University.";
       }
       if (/\b(lego|ev3|robotics|robot)\b/.test(normalized)) {
-        return "The LEGO Mindstorms EV3 project involved designing, assembling, and programming a robot. Adalat contributed to mechanical construction, programming, testing, troubleshooting, and teamwork; performance results are not listed.";
+        return "The LEGO Mindstorms EV3 project involved designing, assembling, and programming a robot. Adalat contributed to mechanical construction, programming, testing, troubleshooting, and teamwork.";
       }
       if (/\b(logic|transistor|gate)\b/.test(normalized)) {
         return "The Team 12 Logic Gates project built NOT, AND, and OR gates using NPN transistors, resistors, LEDs, and breadboard circuits, exploring practical digital logic through hands-on construction and experimentation.";

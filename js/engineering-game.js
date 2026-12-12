@@ -4,6 +4,7 @@
   var STORAGE_KEY = "adalat-neon-survivor-profile-v1";
   var MAX_HEALTH = 5;
   var COMBO_WINDOW = 4.5;
+  var SCHOLARSHIP_MILESTONE_XP = 20000;
   var RANKS = [
     { name: "ROOKIE", xp: 0 },
     { name: "CIRCUIT SCOUT", xp: 300 },
@@ -60,6 +61,13 @@
     rankProgress: document.getElementById("rank-progress"),
     rankProgressLabel: document.getElementById("rank-progress-label"),
     rankTrack: document.querySelector(".rank-track"),
+    scholarshipMilestone: document.getElementById("scholarship-milestone"),
+    milestoneLock: document.getElementById("milestone-lock"),
+    milestoneDescription: document.getElementById("milestone-description"),
+    milestoneProgress: document.getElementById("milestone-progress"),
+    milestoneProgressTrack: document.querySelector(".milestone-track"),
+    milestoneProgressLabel: document.getElementById("milestone-progress-label"),
+    milestoneUnlocked: document.getElementById("milestone-unlocked"),
     hudScore: document.getElementById("hud-score"),
     hudBest: document.getElementById("hud-best"),
     hudEnergy: document.getElementById("hud-energy"),
@@ -193,6 +201,18 @@
     elements.rankProgress.style.width = progress + "%";
     elements.rankProgressLabel.textContent = progressLabel;
     elements.rankTrack.setAttribute("aria-valuenow", String(progress));
+    var milestoneXp = Math.min(profile.totalXp, SCHOLARSHIP_MILESTONE_XP);
+    var milestonePercent = Math.round((milestoneXp / SCHOLARSHIP_MILESTONE_XP) * 100);
+    var milestoneIsUnlocked = profile.totalXp >= SCHOLARSHIP_MILESTONE_XP;
+    elements.scholarshipMilestone.classList.toggle("is-unlocked", milestoneIsUnlocked);
+    elements.scholarshipMilestone.classList.toggle("is-locked", !milestoneIsUnlocked);
+    elements.milestoneLock.textContent = milestoneIsUnlocked ? "✦" : "▣";
+    elements.milestoneDescription.textContent = milestoneIsUnlocked
+      ? "In-game milestone complete. Keep building toward your Holberton scholarship goal."
+      : "In-game goal: earn 20,000 lifetime XP to unlock this scholarship-inspired milestone.";
+    elements.milestoneProgress.style.width = milestonePercent + "%";
+    elements.milestoneProgressTrack.setAttribute("aria-valuenow", String(milestoneXp));
+    elements.milestoneProgressLabel.textContent = milestoneXp.toLocaleString() + " / 20,000 XP";
     elements.soundToggle.setAttribute("aria-pressed", String(profile.soundEnabled));
     elements.soundLabel.textContent = profile.soundEnabled ? "SOUND ON" : "SOUND OFF";
 
@@ -349,6 +369,7 @@
     window.cancelAnimationFrame(frameId);
     frameId = 0;
     game.score = Math.floor(game.score);
+    var previousTotalXp = profile.totalXp;
     profile.totalXp += game.score;
     if (game.score > profile.bestScore) {
       profile.bestScore = game.score;
@@ -359,6 +380,7 @@
     elements.finalBest.textContent = profile.bestScore.toLocaleString();
     elements.finalTime.textContent = formatTime(game.elapsed);
     elements.finalEnergy.textContent = game.energy.toLocaleString();
+    elements.milestoneUnlocked.hidden = previousTotalXp >= SCHOLARSHIP_MILESTONE_XP || profile.totalXp < SCHOLARSHIP_MILESTONE_XP;
     updateHud();
     setMode("gameover");
     playSound("gameover");

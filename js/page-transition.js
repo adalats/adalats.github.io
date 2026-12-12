@@ -1,11 +1,10 @@
 (() => {
-  const transitionDuration = 210;
-  const reducedMotionDuration = 80;
+  const transitionDuration = 600;
+  const reducedMotionDuration = 180;
   const transitionStorageKey = "adalat-pixel-transition-v1";
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const overlay = document.createElement("div");
   const canvas = document.createElement("canvas");
-
   overlay.className = "portal-transition";
   overlay.setAttribute("aria-hidden", "true");
   canvas.className = "pixel-transition-canvas";
@@ -20,13 +19,13 @@
   let viewportHeight = 0;
   let activeAnimation = null;
   let navigating = false;
+  let pixelRatio = 1;
 
   function resizeCanvas() {
     viewportWidth = Math.max(1, window.innerWidth);
     viewportHeight = Math.max(1, window.innerHeight);
-
     const areaLimitRatio = Math.sqrt(4000000 / (viewportWidth * viewportHeight));
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25, areaLimitRatio);
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25, areaLimitRatio);
     canvas.width = Math.ceil(viewportWidth * pixelRatio);
     canvas.height = Math.ceil(viewportHeight * pixelRatio);
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
@@ -45,15 +44,14 @@
 
   function createField(seed, includeParticles) {
     const random = createRandom(seed);
-    const cellSize = Math.max(22, Math.sqrt((viewportWidth * viewportHeight) / 5000));
+    // Keep a detailed pixel field while reducing the old 5,000-cell workload.
+    const cellSize = Math.max(22, Math.sqrt((viewportWidth * viewportHeight) / 1600));
     const tiles = [];
-
     for (let y = 0; y < viewportHeight; y += cellSize) {
       for (let x = 0; x < viewportWidth; x += cellSize) {
         const tint = random();
         tiles.push({
-          x,
-          y,
+          x, y,
           width: Math.min(cellSize, viewportWidth - x),
           height: Math.min(cellSize, viewportHeight - y),
           delay: random() * 0.4,
@@ -64,9 +62,8 @@
 
     const particles = [];
     if (includeParticles && tiles.length) {
-      const particleCount = Math.min(220, Math.max(90, Math.round(tiles.length * 0.1)));
+      const particleCount = Math.min(160, Math.max(64, Math.round(tiles.length * 0.09)));
       const colors = ["#3dff6e", "#6dbb83", "#66cbd0"];
-
       for (let index = 0; index < particleCount; index += 1) {
         const tile = tiles[Math.floor(random() * tiles.length)];
         const angle = random() * Math.PI * 2;
@@ -81,14 +78,10 @@
         });
       }
     }
-
     return { tiles, particles };
   }
 
-  function clamp(value) {
-    return Math.max(0, Math.min(1, value));
-  }
-
+  function clamp(value) { return Math.max(0, Math.min(1, value)); }
   function ease(value) {
     const progress = clamp(value);
     return progress * progress * (3 - 2 * progress);
@@ -97,46 +90,37 @@
   function drawFrame(direction, elapsed, duration, field) {
     const time = clamp(elapsed / duration);
     context.clearRect(0, 0, viewportWidth, viewportHeight);
-
+    const dissolving = direction === "dissolve";
     for (const tile of field.tiles) {
-      const tileProgress = ease((time - tile.delay) / 0.36);
-      const alpha = direction === "dissolve" ? tileProgress : 1 - tileProgress;
+      const progress = ease((time - tile.delay) / 0.36);
+      const alpha = dissolving ? progress : 1 - progress;
       if (alpha <= 0) continue;
-
       context.globalAlpha = alpha;
       context.fillStyle = tile.color;
       context.fillRect(tile.x, tile.y, tile.width, tile.height);
     }
 
+    const particleProgress = ease(time);
+    const directionMultiplier = dissolving ? particleProgress : 1 - particleProgress;
+    const particleFade = dissolving
+      ? Math.min(1, particleProgress * 4, (1 - particleProgress) * 4)
+      : Math.min(1, 0.35 + particleProgress * 2, (1 - particleProgress) * 4);
     for (const particle of field.particles) {
-      const progress = ease(time);
-      const directionMultiplier = direction === "dissolve" ? progress : 1 - progress;
-      const alpha =
-        direction === "dissolve"
-          ? Math.min(1, progress * 4, (1 - progress) * 4)
-          : Math.min(1, 0.35 + progress * 2, (1 - progress) * 4);
-      if (alpha <= 0) continue;
-
+      if (particleFade <= 0) continue;
       const x = particle.x + particle.offsetX * directionMultiplier;
       const y = particle.y + particle.offsetY * directionMultiplier;
-      context.globalAlpha = alpha * 0.2;
       context.fillStyle = particle.color;
+      context.globalAlpha = particleFade * 0.2;
       context.fillRect(x - particle.size, y - particle.size, particle.size * 3, particle.size * 3);
-      context.globalAlpha = alpha;
+      context.globalAlpha = particleFade;
       context.fillRect(x, y, particle.size, particle.size);
     }
-
     context.globalAlpha = 1;
   }
 
   function clearAnimation(animation) {
-    if (animation && animation.frame) {
-      cancelAnimationFrame(animation.frame);
-    }
-    if (animation && animation.resizeHandler) {
-      window.removeEventListener("resize", animation.resizeHandler);
-    }
-
+    if (animation && animation.frame) cancelAnimationFrame(animation.frame);
+    if (animation && animation.resizeHandler) window.removeEventListener("resize", animation.resizeHandler);
     activeAnimation = null;
     overlay.classList.remove("is-active", "is-covering", "is-revealing");
     context.clearRect(0, 0, viewportWidth, viewportHeight);
@@ -145,20 +129,14 @@
   function animate(direction, duration, seed, onComplete) {
     if (activeAnimation) clearAnimation(activeAnimation);
     resizeCanvas();
-
     let field = createField(seed, !motionPreference.matches);
-    const animation = {
-      frame: 0,
-      resizeHandler: null
-    };
+    const animation = { frame: 0, resizeHandler: null };
     const startedAt = performance.now();
-
     animation.resizeHandler = () => {
       resizeCanvas();
       field = createField(seed, !motionPreference.matches);
     };
     window.addEventListener("resize", animation.resizeHandler, { passive: true });
-
     overlay.classList.add("is-active");
     overlay.classList.toggle("is-covering", direction === "dissolve");
     overlay.classList.toggle("is-revealing", direction === "assemble");
@@ -166,56 +144,38 @@
 
     function frame(now) {
       if (activeAnimation !== animation) return;
-
       const elapsed = Math.min(duration, now - startedAt);
       drawFrame(direction, elapsed, duration, field);
-
       if (elapsed >= duration) {
         clearAnimation(animation);
         if (onComplete) onComplete();
         return;
       }
-
       animation.frame = requestAnimationFrame(frame);
     }
-
     animation.frame = requestAnimationFrame(frame);
   }
 
-  function pagePath(url) {
-    return url.pathname.toLowerCase();
-  }
-
+  function pagePath(url) { return url.pathname.toLowerCase().replace(/\/$/, "/index.html"); }
   function isPageDestination(destination, current) {
     const isSameSite = destination.protocol === current.protocol && destination.host === current.host;
     const isPagePath = destination.pathname.endsWith("/") || /\.html?$/i.test(destination.pathname);
     return isSameSite && isPagePath && pagePath(destination) !== pagePath(current);
   }
-
   function transitionTarget(anchor) {
     if (anchor.target && anchor.target.toLowerCase() !== "_self") return null;
     if (anchor.hasAttribute("download")) return null;
-
     const current = new URL(window.location.href);
     const destination = new URL(anchor.href, current);
     return isPageDestination(destination, current) ? destination : null;
   }
-
   function storePendingTransition(destination, seed) {
     try {
-      sessionStorage.setItem(
-        transitionStorageKey,
-        JSON.stringify({
-          pathname: destination.pathname,
-          seed,
-          timestamp: Date.now()
-        })
-      );
+      sessionStorage.setItem(transitionStorageKey, JSON.stringify({ pathname: destination.pathname, seed, timestamp: Date.now() }));
     } catch (error) {
       console.warn("The page transition could not save its incoming animation state.", error);
     }
   }
-
   function takePendingTransition() {
     let rawState = null;
     try {
@@ -225,29 +185,25 @@
       console.warn("The page transition could not read its incoming animation state.", error);
       return null;
     }
-
     if (!rawState) return null;
-
     try {
       const state = JSON.parse(rawState);
       const isRecent = Date.now() - state.timestamp < 5000;
-      const isCurrentPage = typeof state.pathname === "string" &&
-        state.pathname.toLowerCase() === window.location.pathname.toLowerCase();
+      const isCurrentPage = typeof state.pathname === "string" && state.pathname.toLowerCase() === window.location.pathname.toLowerCase();
       return isRecent && isCurrentPage && Number.isInteger(state.seed) ? state : null;
     } catch (error) {
       console.warn("The page transition state was invalid and has been ignored.", error);
       return null;
     }
   }
-
   function beginNavigation(destination) {
     if (navigating) return;
-
     navigating = true;
     const seed = Math.floor(Math.random() * 2147483647) || 1;
-    const duration = motionPreference.matches ? reducedMotionDuration : transitionDuration;
     storePendingTransition(destination, seed);
-    animate("dissolve", duration, seed, () => window.location.assign(destination.href));
+    // Let the browser begin loading the destination immediately. Its matching
+    // seeded assemble animation carries the pixel effect across the navigation.
+    window.location.assign(destination.href);
   }
 
   window.portfolioNavigateWithTransition = (path) => {
@@ -261,28 +217,13 @@
   };
 
   document.addEventListener("click", (event) => {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey
-    ) {
-      return;
-    }
-
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target instanceof Element ? event.target : null;
     const anchor = target && target.closest("a[href]");
     if (!anchor) return;
-
     const destination = transitionTarget(anchor);
     if (!destination) return;
-    if (navigating) {
-      event.preventDefault();
-      return;
-    }
-
+    if (navigating) { event.preventDefault(); return; }
     event.preventDefault();
     beginNavigation(destination);
   });
@@ -292,14 +233,11 @@
     const pending = takePendingTransition();
     const navigation = performance.getEntriesByType("navigation")[0];
     const returningThroughHistory = event.persisted || (navigation && navigation.type === "back_forward");
-
     if (!pending && !returningThroughHistory) return;
-
     const seed = pending ? pending.seed : Math.floor(Math.random() * 2147483647) || 1;
     const duration = motionPreference.matches ? reducedMotionDuration : transitionDuration;
     animate("assemble", duration, seed, null);
   });
-
   window.addEventListener("pagehide", () => {
     if (activeAnimation) clearAnimation(activeAnimation);
   });

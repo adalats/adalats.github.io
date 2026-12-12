@@ -396,6 +396,82 @@ kbd {
   font-size: 0.72rem;
 }
 
+.scholarship-milestone {
+  position: relative;
+  margin-top: 1.2rem;
+  padding: 1rem;
+  border: 1px solid rgba(61, 255, 110, 0.48);
+  background: linear-gradient(135deg, rgba(61, 255, 110, 0.11), rgba(7, 20, 14, 0.92));
+  box-shadow: inset 0 0 1.3rem rgba(61, 255, 110, 0.06), 0 0 1rem rgba(61, 255, 110, 0.08);
+}
+
+.scholarship-milestone.is-locked {
+  border-style: dashed;
+  border-color: rgba(155, 176, 164, 0.35);
+  filter: saturate(0.72);
+}
+
+.scholarship-milestone.is-unlocked {
+  border-color: var(--neon);
+  box-shadow: inset 0 0 1.4rem rgba(61, 255, 110, 0.13), 0 0 1.2rem rgba(61, 255, 110, 0.2);
+}
+
+.scholarship-milestone-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.scholarship-milestone-heading .survivor-kicker { margin: 0; }
+.milestone-lock { color: var(--neon); font-size: 1rem; }
+
+.scholarship-milestone h2 {
+  margin: 0.65rem 0 0.35rem;
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  line-height: 1.8;
+  text-shadow: 0 0 0.8rem rgba(61, 255, 110, 0.38);
+}
+
+.scholarship-milestone > p,
+.milestone-progress-label {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+
+.milestone-track {
+  height: 0.38rem;
+  margin-top: 0.7rem;
+  overflow: hidden;
+  border: 1px solid rgba(61, 255, 110, 0.32);
+  background: rgba(4, 6, 5, 0.82);
+}
+
+.milestone-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #1a9c45, var(--neon), #b6ffcb);
+  box-shadow: 0 0 0.75rem rgba(61, 255, 110, 0.7);
+  transition: width 400ms ease;
+}
+
+.milestone-unlocked {
+  margin: 1rem 0;
+  padding: 0.85rem;
+  border: 1px solid var(--neon);
+  background: rgba(61, 255, 110, 0.1);
+  color: var(--neon);
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  line-height: 1.8;
+  text-align: center;
+  text-shadow: 0 0 0.8rem rgba(61, 255, 110, 0.55);
+}
+
 .rank-progress-label {
   font-size: 0.44rem;
 }

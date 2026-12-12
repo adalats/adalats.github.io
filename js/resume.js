@@ -89,7 +89,8 @@
 
   const EDUCATION = [
     { title: "ADA University", detail: "Bachelor of Science in Electrical and Electronics Engineering (BSEEE 2030).", status: "2025 — PRESENT" },
-    { title: "DIV Academy", detail: "AI Engineering Program.", status: "ONGOING" },
+    { title: "DIV Academy", detail: "AI Engineering Program; awarded a 60% scholarship.", status: "ONGOING" },
+    { title: "Holberton School Azerbaijan", detail: "Awarded a 100% scholarship.", status: "SCHOLARSHIP" },
     { title: "Shirvan Chemistry-Biology Lyceum", detail: "Graduated with a Gold Medal and Gold Certificate.", status: "GRADUATED" }
   ];
 
@@ -181,7 +182,6 @@
     mapDialog: document.getElementById("mapDialog"),
     welcomeDialog: document.getElementById("welcomeDialog"),
     resetDialog: document.getElementById("resetDialog"),
-    resumeDialog: document.getElementById("resumeDialog"),
     completionToast: document.getElementById("completionToast"),
     statTotal: document.getElementById("statTotalLocations"),
     statDiscovered: document.getElementById("statDiscovered"),
@@ -717,9 +717,9 @@
     );
 
     const actions = makeElement("div", "resume-career-links");
-    const fullResume = makeElement("button", "resume-card-action", "VIEW FULL RESUME");
-    fullResume.type = "button";
-    fullResume.dataset.resumeAction = "view-resume";
+    const fullResume = makeLink("VIEW FULL RESUME", "assets/documents/Adalat_Soltanov_Resume.pdf", "resume-card-action");
+    fullResume.target = "_blank";
+    fullResume.rel = "noopener noreferrer";
     actions.append(
       fullResume,
       makeLink("CONTACT ME ↗", "contact.html", ""),
@@ -1082,17 +1082,6 @@
     window.setTimeout(() => elements.stage.focus({ preventScroll: true }), 0);
   }
 
-  function openResume(printAfterOpen) {
-    openDialog(elements.resumeDialog);
-    if (printAfterOpen) {
-      window.requestAnimationFrame(() => window.print());
-    }
-  }
-
-  function addEducationLocation() {
-    renderEducation();
-  }
-
   function handleLocationAction(event) {
     const target = event.target instanceof Element ? event.target.closest("[data-resume-action]") : null;
     if (!target) return;
@@ -1104,8 +1093,6 @@
       elements.locationTitle.textContent = "ACHIEVEMENTS";
       elements.locationContent.replaceChildren();
       renderAchievementCards();
-    } else if (target.dataset.resumeAction === "view-resume") {
-      openResume(false);
     }
   }
 
@@ -1164,8 +1151,10 @@
   elements.locations.addEventListener("click", handleMapClick);
   elements.miniMap.addEventListener("click", handleMapClick);
   elements.fullMap.addEventListener("click", handleMapClick);
-  elements.locationContent.addEventListener("click", handleLocationAction);
-  elements.locationContent.addEventListener("click", handleProjectView);
+  elements.locationContent.addEventListener("click", (event) => {
+    handleLocationAction(event);
+    handleProjectView(event);
+  });
   document.addEventListener("click", closeButtonClick);
   document.addEventListener("keydown", onKeyDown);
   document.addEventListener("keyup", onKeyUp);
@@ -1184,8 +1173,6 @@
   });
   document.getElementById("resetProgressButton").addEventListener("click", () => openDialog(elements.resetDialog));
   document.getElementById("confirmResetButton").addEventListener("click", confirmReset);
-  document.getElementById("printResumeButton").addEventListener("click", () => openResume(true));
-  document.getElementById("cvPrintButton").addEventListener("click", () => window.print());
   elements.welcomeDialog.addEventListener("close", () => {
     if (!progress.welcomeDismissed) {
       progress.welcomeDismissed = true;
@@ -1195,7 +1182,6 @@
   elements.locationDialog.addEventListener("close", focusStageIfNoDialog);
   elements.mapDialog.addEventListener("close", focusStageIfNoDialog);
   elements.resetDialog.addEventListener("close", focusStageIfNoDialog);
-  elements.resumeDialog.addEventListener("close", focusStageIfNoDialog);
   window.addEventListener("resize", () => requestCameraUpdate(true));
   window.addEventListener("pagehide", () => {
     clearMovement();
