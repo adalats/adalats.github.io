@@ -10,7 +10,7 @@ A personal portfolio for Adalat Soltanov, built with semantic HTML, modular CSS,
 - `index.html` — Home page with profile photo, personal introduction, and academic status plate.
 - `about.html` — Education, verified achievements, tech stack, strengths, interests, languages, and an interactive sector map.
 - `projects.html` — Electronics (`Logic Gates`), education (`Hour of AI`), and robotics (`LEGO EV3 Robotics`) projects with photo galleries and YouTube (`youtube-nocookie.com`) video embeds.
-- `resume.html` — Walkable, camera-following pixel-art campus with keyboard/touch controls, verified resume content, fast-travel map, crystal collection, progress tracking, and printable CV.
+- `resume.html` — Walkable, camera-following pixel-art campus with keyboard/touch controls, verified resume content, fast-travel map, crystal collection, progress tracking, and viewable and downloadable PDF CV.
 - `contact.html` — GitHub and LinkedIn profile links.
 - `engineering-game.html` — Optional `NEON SURVIVOR` endless survival arcade game linked from the About page.
 
